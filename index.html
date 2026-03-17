@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÉLARA — Moda Femenina | Ropa y Calzado Exclusivo</title>
+  <meta name="description" content="Descubre la colección más elegante de ropa y calzado femenino. Envíos a todo Colombia. Atención personalizada vía WhatsApp." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👗</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       VARIABLES DE COLOR
+       ============================================================ */
+    :root {
+      --rose:      #e8a4b8;
+      --rose-dark: #c97a96;
+      --rose-pale: #fdf0f4;
+      --black:     #1a1a1a;
+      --grey:      #f5f5f5;
+      --grey-mid:  #9a9a9a;
+      --white:     #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--black); background: var(--white); overflow-x: hidden; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--grey); }
+    ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+    @keyframes floatBtn { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-6px) scale(1.04);} }
+    @keyframes pulse    { 0%{transform:scale(1);opacity:.8;} 100%{transform:scale(1.7);opacity:0;} }
+    @keyframes marquee  { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+    /* Scroll-reveal — elementos con .reveal aparecen al entrar en pantalla */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    #header {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #f0e0e8;
+      transition: box-shadow .3s;
+    }
+    #header.scrolled { box-shadow: 0 4px 30px rgba(200,100,130,.12); }
+
+    .nav-inner {
+      max-width:1280px; margin:0 auto; padding:0 1.5rem;
+      height:70px; display:flex; align-items:center; justify-content:space-between;
+    }
+
+    .logo { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; letter-spacing:.18em; color:var(--black); text-decoration:none; }
+    .logo span { color:var(--rose-dark); font-style:italic; }
+
+    nav a {
+      font-size:.8rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--black); text-decoration:none; margin-left:1.8rem;
+      position:relative; padding-bottom:2px; transition:color .3s;
+    }
+    nav a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--rose-dark); transition:width .3s; }
+    nav a:hover { color:var(--rose-dark); }
+    nav a:hover::after { width:100%; }
+
+    .btn-wa-nav {
+      display:flex; align-items:center; gap:.4rem;
+      background:#25D366; color:#fff;
+      padding:.48rem 1rem; border-radius:50px;
+      font-size:.78rem; font-weight:500; letter-spacing:.05em;
+      text-decoration:none; transition:transform .2s, box-shadow .2s; white-space:nowrap;
+    }
+    .btn-wa-nav:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(37,211,102,.35); }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--black); border-radius:2px; transition:.3s; }
+    .hamburger.open span:nth-child(1){ transform:rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2){ opacity:0; }
+    .hamburger.open span:nth-child(3){ transform:rotate(-45deg) translate(5px,-5px); }
+
+    .mobile-menu { display:none; flex-direction:column; background:#fff; border-top:1px solid #f0e0e8; padding:1.5rem; gap:1.1rem; }
+    .mobile-menu a { font-size:.9rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--black); text-decoration:none; }
+    .mobile-menu.open { display:flex; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    #hero {
+      min-height:100vh; padding-top:70px;
+      display:grid; grid-template-columns:1fr 1fr;
+      overflow:hidden;
+    }
+    .hero-content {
+      display:flex; flex-direction:column; justify-content:center;
+      padding:5rem 3rem 5rem 6rem;
+      animation:fadeUp .9s ease both .15s;
+    }
+    .hero-tag {
+      display:inline-block; font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--rose-dark); border:1px solid var(--rose);
+      padding:.35rem .9rem; border-radius:50px; margin-bottom:1.8rem; width:fit-content;
+    }
+    .hero-title { font-size:clamp(2.8rem,5.5vw,5.2rem); font-weight:300; line-height:1.05; }
+    .hero-title em { font-style:italic; color:var(--rose-dark); }
+    .hero-sub { font-size:.97rem; font-weight:300; color:var(--grey-mid); margin:1.6rem 0 2.5rem; max-width:400px; line-height:1.75; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+
+    .btn-primary {
+      background:var(--black); color:#fff;
+      padding:.85rem 2.2rem; border-radius:50px; border:2px solid var(--black);
+      font-size:.84rem; font-weight:500; letter-spacing:.08em;
+      text-decoration:none; transition:.3s;
+    }
+    .btn-primary:hover { background:var(--rose-dark); border-color:var(--rose-dark); transform:translateY(-2px); box-shadow:0 8px 25px rgba(200,100,130,.3); }
+
+    .btn-outline {
+      background:transparent; color:var(--black); border:2px solid var(--black);
+      padding:.85rem 2.2rem; border-radius:50px;
+      font-size:.84rem; font-weight:500; letter-spacing:.08em;
+      text-decoration:none; transition:.3s; display:flex; align-items:center; gap:.5rem;
+    }
+    .btn-outline:hover { background:#25D366; border-color:#25D366; color:#fff; transform:translateY(-2px); }
+
+    .hero-img-side { position:relative; overflow:hidden; animation:fadeIn 1.1s ease both .4s; }
+    .hero-img-side img { width:100%; height:100%; object-fit:cover; }
+    .hero-img-side::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(232,164,184,.15),transparent 60%); }
+
+    .hero-badge {
+      position:absolute; bottom:3rem; left:-1.5rem;
+      background:#fff; border-radius:16px; padding:1rem 1.4rem;
+      box-shadow:0 20px 50px rgba(0,0,0,.12);
+      display:flex; align-items:center; gap:.8rem;
+      animation:fadeUp .8s ease both 1s; z-index:10;
+    }
+    .hero-badge-num { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; color:var(--rose-dark); }
+    .hero-badge-text { font-size:.74rem; font-weight:500; }
+
+    /* ============================================================
+       MARQUEE
+       ============================================================ */
+    .marquee-strip { background:var(--black); overflow:hidden; padding:.85rem 0; white-space:nowrap; }
+    .marquee-track { display:inline-flex; gap:3rem; animation:marquee 20s linear infinite; }
+    .marquee-item { font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:#fff; display:flex; align-items:center; gap:1rem; }
+    .marquee-dot { width:5px; height:5px; background:var(--rose); border-radius:50%; flex-shrink:0; }
+
+    /* ============================================================
+       SECCIONES GENERALES
+       ============================================================ */
+    section { padding:6rem 1.5rem; }
+    .container { max-width:1280px; margin:0 auto; }
+    .section-label { font-size:.72rem; letter-spacing:.22em; text-transform:uppercase; color:var(--rose-dark); margin-bottom:.9rem; font-weight:500; }
+    .section-title { font-size:clamp(1.9rem,3.8vw,3.3rem); font-weight:300; line-height:1.1; }
+    .section-title em { font-style:italic; color:var(--rose-dark); }
+    .divider { width:50px; height:2px; background:linear-gradient(90deg,var(--rose),var(--rose-dark)); border-radius:2px; margin:1.3rem 0; }
+
+    /* ============================================================
+       TARJETAS DE PRODUCTO
+       ============================================================ */
+    #productos { background:var(--grey); }
+    #catalogo  { background:var(--white); }
+
+    .products-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+      gap:1.8rem; margin-top:2.5rem;
+    }
+
+    .product-card {
+      background:#fff; border-radius:20px; overflow:hidden;
+      box-shadow:0 4px 18px rgba(0,0,0,.07);
+      transition:transform .3s ease, box-shadow .3s ease;
+    }
+    .product-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(200,100,130,.2); }
+
+    .prod-img-wrap { position:relative; overflow:hidden; aspect-ratio:3/4; background:var(--rose-pale); }
+    .prod-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .product-card:hover .prod-img-wrap img { transform:scale(1.07); }
+
+    .prod-badge { position:absolute; top:.85rem; left:.85rem; background:var(--rose-dark); color:#fff; font-size:.62rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.28rem .65rem; border-radius:50px; }
+    .prod-fav { position:absolute; top:.85rem; right:.85rem; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.9); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; transition:transform .2s; }
+    .prod-fav:hover { transform:scale(1.2); }
+
+    .prod-info { padding:1.25rem; }
+    .prod-cat  { font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:var(--grey-mid); margin-bottom:.35rem; }
+    .prod-name { font-family:'Cormorant Garamond',serif; font-size:1.18rem; font-weight:400; line-height:1.3; margin-bottom:.55rem; }
+    .prod-prices { display:flex; align-items:center; gap:.65rem; margin-bottom:1rem; }
+    .prod-price { font-size:1.12rem; font-weight:700; color:var(--rose-dark); }
+    .prod-old   { font-size:.82rem; color:var(--grey-mid); text-decoration:line-through; }
+
+    .btn-wa-prod {
+      display:flex; align-items:center; justify-content:center; gap:.45rem;
+      width:100%; background:var(--black); color:#fff;
+      padding:.75rem; border-radius:12px; border:none; cursor:pointer;
+      font-size:.8rem; font-weight:500; letter-spacing:.06em;
+      text-decoration:none; transition:.25s;
+    }
+    .btn-wa-prod:hover { background:#25D366; transform:translateY(-1px); }
+
+    /* ============================================================
+       FILTROS
+       ============================================================ */
+    .filters { display:flex; flex-wrap:wrap; gap:.65rem; margin:2rem 0 0; }
+    .filter-btn {
+      padding:.48rem 1.2rem; border-radius:50px; border:1.5px solid #ddd;
+      background:#fff; color:var(--black); font-size:.78rem; font-weight:500;
+      cursor:pointer; transition:.25s;
+    }
+    .filter-btn:hover, .filter-btn.active { background:var(--black); color:#fff; border-color:var(--black); }
+
+    /* ============================================================
+       SOBRE NOSOTROS
+       ============================================================ */
+    #nosotros { background:var(--grey); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .about-img-wrap { border-radius:24px; overflow:hidden; aspect-ratio:4/5; position:relative; }
+    .about-img-wrap img { width:100%; height:100%; object-fit:cover; }
+    .about-img-wrap::before { content:''; position:absolute; inset:-18px; z-index:-1; background:var(--rose-pale); border-radius:24px; }
+    .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; margin-top:2.2rem; }
+    .stat-box { background:#fff; border-radius:16px; padding:1.3rem; }
+    .stat-num { font-family:'Cormorant Garamond',serif; font-size:2.3rem; font-weight:300; color:var(--rose-dark); }
+    .stat-lbl { font-size:.76rem; color:var(--grey-mid); margin-top:.2rem; }
+
+    /* ============================================================
+       BENEFICIOS
+       ============================================================ */
+    #beneficios { background:var(--black); }
+    #beneficios .section-label { color:var(--rose); }
+    #beneficios .section-title { color:#fff; }
+    .ben-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1.8rem; margin-top:3rem; }
+    .ben-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:20px; padding:2rem; transition:.3s; }
+    .ben-card:hover { background:rgba(232,164,184,.1); transform:translateY(-4px); }
+    .ben-icon { font-size:2.3rem; margin-bottom:1.1rem; }
+    .ben-title { font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:#fff; font-weight:400; margin-bottom:.6rem; }
+    .ben-desc { font-size:.84rem; color:rgba(255,255,255,.55); line-height:1.7; }
+
+    /* ============================================================
+       TESTIMONIOS
+       ============================================================ */
+    #testimonios { background:var(--rose-pale); }
+    .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.7rem; margin-top:2.5rem; }
+    .testi-card { background:#fff; border-radius:20px; padding:1.8rem; box-shadow:0 6px 28px rgba(200,100,130,.09); transition:transform .3s; }
+    .testi-card:hover { transform:translateY(-5px); }
+    .testi-stars { color:#f4c542; font-size:1rem; margin-bottom:.85rem; }
+    .testi-text { font-size:.9rem; line-height:1.75; color:#555; font-style:italic; margin-bottom:1.3rem; }
+    .testi-author { display:flex; align-items:center; gap:.85rem; }
+    .testi-avatar { width:42px; height:42px; border-radius:50%; border:2px solid var(--rose); background:var(--rose-pale); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .testi-name { font-weight:600; font-size:.86rem; }
+    .testi-loc  { font-size:.74rem; color:var(--grey-mid); }
+
+    /* ============================================================
+       GALERÍA
+       ============================================================ */
+    #galeria { background:#fff; }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      grid-template-rows:250px 250px;
+      gap:1rem; margin-top:2.5rem;
+    }
+    .gal-item { border-radius:16px; overflow:hidden; position:relative; background:var(--rose-pale); }
+    .gal-item:nth-child(1) { grid-column:1/2; grid-row:1/3; }
+    .gal-item:nth-child(4) { grid-column:4/5; grid-row:1/3; }
+    .gal-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+    .gal-item:hover img { transform:scale(1.07); }
+    .gal-item::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,.38),transparent); opacity:0; transition:opacity .3s; }
+    .gal-item:hover::after { opacity:1; }
+    .gal-tag { position:absolute; bottom:1rem; left:1rem; z-index:5; color:#fff; font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; font-weight:500; opacity:0; transition:opacity .3s; }
+    .gal-item:hover .gal-tag { opacity:1; }
+
+    /* ============================================================
+       CONTACTO
+       ============================================================ */
+    #contacto { background:var(--grey); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-top:3rem; }
+
+    .contact-info p { font-size:.92rem; color:#666; line-height:1.8; margin-bottom:2rem; }
+    .contact-data { display:flex; flex-direction:column; gap:1.1rem; }
+    .contact-item { display:flex; align-items:center; gap:1rem; }
+    .contact-icon { width:44px; height:44px; border-radius:12px; background:var(--rose-pale); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .contact-item-text strong { display:block; font-size:.84rem; font-weight:600; color:var(--black); }
+    .contact-item-text span  { font-size:.82rem; color:var(--grey-mid); }
+
+    .contact-form { background:#fff; border-radius:24px; padding:2.5rem; box-shadow:0 8px 40px rgba(0,0,0,.07); }
+    .contact-form h3 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; font-weight:400; margin-bottom:1.6rem; }
+
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+    .form-group label { font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--black); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding:.78rem 1rem; border:1.5px solid #e8e8e8; border-radius:12px;
+      font-size:.88rem; font-family:'DM Sans',sans-serif; color:var(--black);
+      background:#fafafa; outline:none; transition:border-color .25s, box-shadow .25s;
+      width:100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color:var(--rose-dark); box-shadow:0 0 0 3px rgba(201,122,150,.12); background:#fff; }
+    .form-group textarea { resize:vertical; min-height:110px; }
+
+    .btn-form-wa {
+      display:flex; align-items:center; justify-content:center; gap:.6rem;
+      width:100%; background:#25D366; color:#fff;
+      padding:.95rem; border-radius:14px; border:none; cursor:pointer;
+      font-size:.9rem; font-weight:600; letter-spacing:.06em;
+      text-decoration:none; transition:.3s; margin-top:.5rem;
+    }
+    .btn-form-wa:hover { background:#1ebe5d; transform:translateY(-2px); box-shadow:0 8px 25px rgba(37,211,102,.35); }
+
+    /* ============================================================
+       CTA
+       ============================================================ */
+    #cta { background:linear-gradient(135deg,var(--rose-dark) 0%,#9b4a6a 100%); text-align:center; padding:7rem 1.5rem; }
+    #cta .section-label { color:rgba(255,255,255,.7); }
+    #cta .section-title { color:#fff; }
+    #cta p { color:rgba(255,255,255,.8); margin:1.2rem auto 2.5rem; max-width:520px; font-size:.97rem; line-height:1.7; }
+    .btn-cta { display:inline-flex; align-items:center; gap:.7rem; background:#fff; color:var(--rose-dark); padding:1.05rem 2.8rem; border-radius:50px; font-size:.97rem; font-weight:700; letter-spacing:.06em; text-decoration:none; transition:.25s; box-shadow:0 8px 30px rgba(0,0,0,.2); }
+    .btn-cta:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 14px 40px rgba(0,0,0,.3); }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    #footer { background:#111; color:rgba(255,255,255,.6); padding:4rem 1.5rem 2rem; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:300; letter-spacing:.18em; color:#fff; }
+    .footer-logo span { color:var(--rose); font-style:italic; }
+    .footer-desc { font-size:.82rem; line-height:1.8; margin-top:1rem; }
+    .footer-col h4 { font-size:.73rem; letter-spacing:.18em; text-transform:uppercase; color:#fff; margin-bottom:1.1rem; font-weight:500; }
+    .footer-col a { display:block; font-size:.82rem; color:rgba(255,255,255,.5); text-decoration:none; margin-bottom:.65rem; transition:color .25s; }
+    .footer-col a:hover { color:var(--rose); }
+    .social-row { display:flex; gap:.75rem; margin-top:1.2rem; }
+    .social-btn { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:1rem; text-decoration:none; transition:background .25s; }
+    .social-btn:hover { background:var(--rose-dark); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:1.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:.77rem; }
+    .footer-bottom span { color:rgba(255,255,255,.28); }
+
+    /* ============================================================
+       WHATSAPP FLOTANTE
+       ============================================================ */
+    #wa-float { position:fixed; bottom:2rem; right:2rem; z-index:200; width:60px; height:60px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; text-decoration:none; box-shadow:0 6px 25px rgba(37,211,102,.5); animation:floatBtn 3s ease-in-out infinite; }
+    #wa-float:hover { animation:none; transform:scale(1.12); }
+    #wa-float::before { content:''; position:absolute; width:100%; height:100%; border-radius:50%; background:rgba(37,211,102,.35); animation:pulse 2s ease-out infinite; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width:1024px) {
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:900px) {
+      .contact-grid { grid-template-columns:1fr; }
+      .about-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:768px) {
+      nav, .btn-wa-nav { display:none !important; }
+      .hamburger { display:flex; }
+      #hero { grid-template-columns:1fr; min-height:auto; }
+      .hero-content { padding:3.5rem 1.5rem 2.5rem; }
+      .hero-img-side { aspect-ratio:4/3; }
+      .hero-badge { left:1rem; }
+      .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .gal-item:nth-child(1), .gal-item:nth-child(4) { grid-column:auto; grid-row:auto; }
+      .footer-grid { grid-template-columns:1fr; }
+      .form-row { grid-template-columns:1fr; }
+    }
+    @media (max-width:480px) {
+      .hero-btns { flex-direction:column; }
+      .stat-grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     WHATSAPP FLOTANTE
+     ============================================================ -->
+<a id="wa-float" href="https://wa.me/573013725287?text=Hola%2C%20vi%20su%20tienda%20y%20quisiera%20m%C3%A1s%20informaci%C3%B3n" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header id="header">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">ÉL<span>A</span>RA</a>
+    <nav>
+      <a href="#productos">Productos</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn-wa-nav" href="https://wa.me/573013725287?text=Hola%2C%20quisiera%20informaci%C3%B3n" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#productos" onclick="closeMobile()">Productos</a>
+    <a href="#catalogo" onclick="closeMobile()">Catálogo</a>
+    <a href="#nosotros" onclick="closeMobile()">Nosotros</a>
+    <a href="#testimonios" onclick="closeMobile()">Testimonios</a>
+    <a href="#galeria" onclick="closeMobile()">Galería</a>
+    <a href="#contacto" onclick="closeMobile()">Contacto</a>
+    <a href="https://wa.me/573013725287" target="_blank" style="color:#25D366;font-weight:600">📱 WhatsApp</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✦ Nueva Colección 2025</span>
+    <h1 class="hero-title">Moda que<br><em>te hace</em><br>brillar</h1>
+    <p class="hero-sub">Descubre piezas únicas pensadas para la mujer moderna. Ropa y calzado que combinan elegancia, comodidad y estilo propio.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Comprar Ahora →</a>
+      <a href="https://wa.me/573013725287?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20completo" target="_blank" class="btn-outline">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </div>
+  <div class="hero-img-side">
+    <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=900&q=80" alt="Moda femenina elegante" />
+    <div class="hero-badge">
+      <div style="font-size:1.5rem">⭐</div>
+      <div><div class="hero-badge-num">500+</div><div class="hero-badge-text">Clientas felices</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- ============================================================
+     PRODUCTOS DESTACADOS
+     Los productos se inyectan desde el array PRODUCTS en JS
+     ============================================================ -->
+<section id="productos">
+  <div class="container">
+    <div style="text-align:center">
+      <p class="section-label">✦ Lo más vendido</p>
+      <h2 class="section-title">Productos <em>Destacados</em></h2>
+      <div class="divider" style="margin:1.3rem auto"></div>
+      <p style="color:var(--grey-mid);font-size:.9rem;max-width:500px;margin:0 auto">Las prendas que nuestras clientas más aman. Calidad garantizada, envío a todo Colombia.</p>
+    </div>
+    <div class="products-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CATÁLOGO CON FILTROS
+     ============================================================ -->
+<section id="catalogo">
+  <div class="container">
+    <div>
+      <p class="section-label">✦ Explorar colección</p>
+      <h2 class="section-title">Nuestro <em>Catálogo</em></h2>
+      <div class="divider"></div>
+      <p style="color:var(--grey-mid);font-size:.9rem;max-width:480px">Filtra por categoría y encuentra exactamente lo que buscas.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-cat="all">Todos</button>
+      <button class="filter-btn" data-cat="vestidos">Vestidos</button>
+      <button class="filter-btn" data-cat="blusas">Blusas</button>
+      <button class="filter-btn" data-cat="pantalones">Pantalones</button>
+      <button class="filter-btn" data-cat="calzado">Calzado</button>
+      <button class="filter-btn" data-cat="accesorios">Accesorios</button>
+    </div>
+    <div class="products-grid" id="catalogGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOBRE NOSOTROS
+     ============================================================ -->
+<section id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Nuestra tienda" />
+      </div>
+      <div class="reveal">
+        <p class="section-label">✦ Nuestra Historia</p>
+        <h2 class="section-title">Moda con <em>alma femenina</em></h2>
+        <div class="divider"></div>
+        <p style="color:#666;line-height:1.85;font-size:.93rem;margin-bottom:1rem">Somos una tienda apasionada por la moda femenina. Nacimos del amor por hacer sentir hermosa y segura a cada mujer, sin importar su talla, edad o estilo.</p>
+        <p style="color:#666;line-height:1.85;font-size:.93rem;margin-bottom:2rem">Seleccionamos cuidadosamente cada pieza: desde vestidos de noche hasta looks casuales. Trabajamos con proveedores de calidad y ofrecemos atención personalizada a cada clienta a través de WhatsApp.</p>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num">5+</div><div class="stat-lbl">Años de experiencia</div></div>
+          <div class="stat-box"><div class="stat-num">500+</div><div class="stat-lbl">Clientas satisfechas</div></div>
+          <div class="stat-box"><div class="stat-num">200+</div><div class="stat-lbl">Productos disponibles</div></div>
+          <div class="stat-box"><div class="stat-num">⭐4.9</div><div class="stat-lbl">Calificación promedio</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BENEFICIOS
+     ============================================================ -->
+<section id="beneficios">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <p class="section-label">✦ ¿Por qué elegirnos?</p>
+      <h2 class="section-title" style="color:#fff">Lo que nos hace <em style="color:var(--rose)">especiales</em></h2>
+      <div class="divider" style="margin:1.3rem auto;background:linear-gradient(90deg,var(--rose),#fff)"></div>
+    </div>
+    <div class="ben-grid reveal">
+      <div class="ben-card"><div class="ben-icon">🚚</div><div class="ben-title">Envíos a todo Colombia</div><div class="ben-desc">Enviamos a cualquier ciudad del país. Empaques cuidadosos para que tu pedido llegue perfecto.</div></div>
+      <div class="ben-card"><div class="ben-icon">✨</div><div class="ben-title">Calidad Garantizada</div><div class="ben-desc">Cada prenda pasa por control de calidad. Solo trabajamos con materiales y proveedores certificados.</div></div>
+      <div class="ben-card"><div class="ben-icon">💬</div><div class="ben-title">Atención Personalizada</div><div class="ben-desc">Te asesoramos vía WhatsApp para encontrar el look perfecto según tu cuerpo, ocasión y presupuesto.</div></div>
+      <div class="ben-card"><div class="ben-icon">🔄</div><div class="ben-title">Cambios y Devoluciones</div><div class="ben-desc">¿No te quedó a la medida? Sin problema. Facilitamos el cambio de talla o devolución.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIOS
+     ============================================================ -->
+<section id="testimonios">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <p class="section-label">✦ Ellas ya compraron</p>
+      <h2 class="section-title">Lo que dicen <em>nuestras clientas</em></h2>
+      <div class="divider" style="margin:1.3rem auto"></div>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Compré un vestido para mi cumpleaños y quedé enamorada. La calidad es increíble y la atención por WhatsApp fue muy rápida. ¡Definitivamente vuelvo!"</p>
+        <div class="testi-author"><div class="testi-avatar">👩</div><div><div class="testi-name">Valentina Ríos</div><div class="testi-loc">Medellín, Colombia</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Me ayudaron a elegir el outfit perfecto para mi graduación. Me enviaron fotos de varias opciones y encontré exactamente lo que buscaba. Excelente servicio."</p>
+        <div class="testi-author"><div class="testi-avatar">👱‍♀️</div><div><div class="testi-name">Camila Torres</div><div class="testi-loc">Bogotá, Colombia</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Los zapatos que pedí llegaron súper bien empacados y son exactamente como en las fotos. Tallas exactas y precio muy justo. ¡Totalmente recomendados!"</p>
+        <div class="testi-author"><div class="testi-avatar">🧕</div><div><div class="testi-name">María José Gómez</div><div class="testi-loc">Cali, Colombia</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Llevo 3 compras y en todas ha sido una experiencia perfecta. Responden rápido y son muy honestas con las tallas. ¡Son mis favoritas!"</p>
+        <div class="testi-author"><div class="testi-avatar">👸</div><div><div class="testi-name">Daniela Herrera</div><div class="testi-loc">Barranquilla, Colombia</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-text">"La blusa que compré es hermosa, tela de muy buena calidad. El envío llegó en 2 días hábiles. Muy contenta con mi compra, volvería sin duda."</p>
+        <div class="testi-author"><div class="testi-avatar">💁‍♀️</div><div><div class="testi-name">Andrea Molina</div><div class="testi-loc">Cartagena, Colombia</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERÍA
+     ============================================================ -->
+<section id="galeria">
+  <div class="container">
+    <div style="text-align:center" class="reveal">
+      <p class="section-label">✦ Inspiración</p>
+      <h2 class="section-title">Nuestra <em>Galería</em></h2>
+      <div class="divider" style="margin:1.3rem auto"></div>
+      <p style="color:var(--grey-mid);font-size:.88rem">Síguenos en Instagram @elara.moda para más inspiración diaria</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700&q=80" alt="Vestidos" loading="lazy"/><span class="gal-tag">Vestidos</span></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&q=80" alt="Casual" loading="lazy"/><span class="gal-tag">Casual</span></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4b4d15?w=700&q=80" alt="Calzado" loading="lazy"/><span class="gal-tag">Calzado</span></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700&q=80" alt="Elegante" loading="lazy"/><span class="gal-tag">Elegante</span></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&q=80" alt="Outfits" loading="lazy"/><span class="gal-tag">Outfits</span></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=80" alt="Colección" loading="lazy"/><span class="gal-tag">Colección</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACTO
+     El formulario arma el mensaje y lo envía directo por WhatsApp
+     ============================================================ -->
+<section id="contacto">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">✦ Escríbenos</p>
+      <h2 class="section-title">¿Tienes alguna <em>pregunta?</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- Info de contacto -->
+      <div class="reveal">
+        <p class="contact-info" style="color:#666;font-size:.93rem;line-height:1.8;margin-bottom:2rem">
+          Estamos aquí para ayudarte a encontrar el look perfecto. Escríbenos por WhatsApp, Instagram o rellena el formulario y te respondemos en minutos.
+        </p>
+        <div class="contact-data">
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div class="contact-item-text">
+              <strong>WhatsApp</strong>
+              <span>+57 301 372 5287</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📸</div>
+            <div class="contact-item-text">
+              <strong>Instagram</strong>
+              <span>@elara.moda</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>info@elara.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-item-text">
+              <strong>Horario de atención</strong>
+              <span>Lunes a Sábado · 9:00 am – 7:00 pm</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🚚</div>
+            <div class="contact-item-text">
+              <strong>Envíos</strong>
+              <span>A todo Colombia · 2–5 días hábiles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario -->
+      <div class="contact-form reveal">
+        <h3>Envíanos un mensaje</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-nombre">Nombre</label>
+            <input type="text" id="f-nombre" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label for="f-ciudad">Ciudad</label>
+            <input type="text" id="f-ciudad" placeholder="Tu ciudad" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-interes">¿Qué te interesa?</label>
+          <select id="f-interes">
+            <option value="">Selecciona una opción</option>
+            <option value="Vestidos">Vestidos</option>
+            <option value="Blusas">Blusas</option>
+            <option value="Pantalones">Pantalones</option>
+            <option value="Calzado">Calzado</option>
+            <option value="Accesorios">Accesorios</option>
+            <option value="Ver catálogo completo">Ver catálogo completo</option>
+            <option value="Información de envíos">Información de envíos</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="f-mensaje">Mensaje</label>
+          <textarea id="f-mensaje" placeholder="Cuéntanos qué buscas, tu talla, ocasión especial... ¡Todo ayuda para asesorarte mejor!"></textarea>
+        </div>
+
+        <a href="#" class="btn-form-wa" id="btnEnviarWa">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar por WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+     ============================================================ -->
+<section id="cta">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">✦ ¿Lista para brillar?</p>
+      <h2 class="section-title">Tu próximo outfit favorito<br><em>te está esperando</em></h2>
+      <p>Escríbenos ahora y recibe asesoría personalizada gratuita. ¡Respondemos en minutos!</p>
+      <a href="https://wa.me/573013725287?text=Hola%2C%20quiero%20ver%20el%20cat%C3%A1logo%20y%20recibir%20asesor%C3%ADa%20personalizada" target="_blank" class="btn-cta">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">ÉL<span>A</span>RA</div>
+        <p class="footer-desc">Tienda de ropa y calzado femenino. Moda con personalidad para la mujer colombiana. Atención personalizada vía WhatsApp.</p>
+        <div class="social-row">
+          <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+          <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+          <a class="social-btn" href="#" aria-label="TikTok">🎵</a>
+          <a class="social-btn" href="https://wa.me/573013725287" target="_blank" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <a href="#productos">Productos</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#galeria">Galería</a>
+        <a href="#nosotros">Nosotros</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <a href="#">Guía de tallas</a>
+        <a href="#">Información de envíos</a>
+        <a href="#">Cambios y devoluciones</a>
+        <a href="#">Preguntas frecuentes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <a href="https://wa.me/573013725287" target="_blank">📱 +57 301 372 5287</a>
+        <a href="#">📍 Colombia</a>
+        <a href="#">✉️ info@elara.com</a>
+        <a href="#">🕐 Lun–Sáb 9am–7pm</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ÉLARA — Moda Femenina. Todos los derechos reservados.</span>
+      <span>Hecho con ♥ para la mujer colombiana</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================
+
+     ✅ CÓMO EDITAR PRODUCTOS:
+     Modifica el array PRODUCTS abajo. Campos:
+       id        → número único
+       name      → nombre visible
+       category  → vestidos / blusas / pantalones / calzado / accesorios
+       price     → precio en pesos (sin puntos ni comas)
+       oldPrice  → precio anterior — poner null si no aplica
+       image     → URL de la imagen (puede ser ruta local: "img/foto1.jpg")
+       badge     → texto de la etiqueta (NUEVO, OFERTA…) — null si no aplica
+       featured  → true = aparece en sección "Destacados", false = solo catálogo
+
+     ✅ CAMBIAR NÚMERO WHATSAPP:
+     Edita la variable WA_NUMBER abajo.
+
+     ✅ CAMBIAR NOMBRE DE LA TIENDA:
+     Busca "ÉLARA" con Ctrl+F y reemplaza en todo el archivo.
+     ============================================================ -->
+<script>
+
+  // ==============================================================
+  // NÚMERO DE WHATSAPP
+  // ==============================================================
+  const WA_NUMBER = "573013725287";
+
+  // ==============================================================
+  // PRODUCTOS — EDITAR AQUÍ
+  // ==============================================================
+  const PRODUCTS = [
+    { id:1,  name:"Vestido Floral Primavera",    category:"vestidos",    price:89900,  oldPrice:120000, image:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80",  badge:"OFERTA",    featured:true  },
+    { id:2,  name:"Blusa Elegante Satín",        category:"blusas",      price:54900,  oldPrice:null,   image:"https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=600&q=80",  badge:"NUEVO",     featured:true  },
+    { id:3,  name:"Sandalias Doradas Plataforma",category:"calzado",     price:119900, oldPrice:145000, image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80",  badge:"TENDENCIA", featured:true  },
+    { id:4,  name:"Pantalón Wide Leg Beige",     category:"pantalones",  price:79900,  oldPrice:null,   image:"https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80",  badge:null,        featured:true  },
+    { id:5,  name:"Vestido Negro de Noche",      category:"vestidos",    price:159900, oldPrice:199000, image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&q=80",  badge:"EXCLUSIVO", featured:true  },
+    { id:6,  name:"Tenis Blancos Moda",          category:"calzado",     price:99900,  oldPrice:null,   image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",  badge:"NUEVO",     featured:true  },
+    { id:7,  name:"Blusa Campesina Bordada",     category:"blusas",      price:49900,  oldPrice:65000,  image:"https://images.unsplash.com/photo-1551163943-3f7153e08e8e?w=600&q=80",  badge:"OFERTA",    featured:false },
+    { id:8,  name:"Pantalón Cuero Sintético",    category:"pantalones",  price:94900,  oldPrice:null,   image:"https://images.unsplash.com/photo-1604176354204-9268737828e4?w=600&q=80",  badge:null,        featured:false },
+    { id:9,  name:"Tacones Rojos Stiletto",      category:"calzado",     price:129900, oldPrice:170000, image:"https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=600&q=80",  badge:"HOT",       featured:false },
+    { id:10, name:"Bolso Tote Canvas",           category:"accesorios",  price:69900,  oldPrice:null,   image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",  badge:null,        featured:false },
+    { id:11, name:"Vestido Casual de Rayas",     category:"vestidos",    price:74900,  oldPrice:89000,  image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80",  badge:"OFERTA",    featured:false },
+    { id:12, name:"Collar de Perlas Delicado",   category:"accesorios",  price:39900,  oldPrice:null,   image:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=80",  badge:"NUEVO",     featured:false }
+  ];
+
+  // ==============================================================
+  // HELPERS
+  // ==============================================================
+  const waLink = name => {
+    const msg = encodeURIComponent(`Hola, quiero información sobre este producto: ${name}`);
+    return `https://wa.me/${WA_NUMBER}?text=${msg}`;
+  };
+
+  const cop = price =>
+    new Intl.NumberFormat('es-CO', { style:'currency', currency:'COP', maximumFractionDigits:0 }).format(price);
+
+  const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+  // ==============================================================
+  // RENDERIZAR TARJETA
+  // ==============================================================
+  function card(p) {
+    return `
+    <div class="product-card" data-cat="${p.category}">
+      <div class="prod-img-wrap">
+        <img src="${p.image}" alt="${p.name}" loading="lazy"/>
+        ${p.badge ? `<span class="prod-badge">${p.badge}</span>` : ''}
+        <button class="prod-fav" onclick="this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</button>
+      </div>
+      <div class="prod-info">
+        <p class="prod-cat">${p.category}</p>
+        <h3 class="prod-name">${p.name}</h3>
+        <div class="prod-prices">
+          <span class="prod-price">${cop(p.price)}</span>
+          ${p.oldPrice ? `<span class="prod-old">${cop(p.oldPrice)}</span>` : ''}
+        </div>
+        <a href="${waLink(p.name)}" target="_blank" class="btn-wa-prod">${WA_ICON} Comprar por WhatsApp</a>
+      </div>
+    </div>`;
+  }
+
+  // ==============================================================
+  // INIT
+  // ==============================================================
+  document.addEventListener('DOMContentLoaded', () => {
+
+    // — Productos Destacados —
+    document.getElementById('featuredGrid').innerHTML =
+      PRODUCTS.filter(p => p.featured).map(card).join('');
+
+    // — Catálogo completo —
+    document.getElementById('catalogGrid').innerHTML =
+      PRODUCTS.map(card).join('');
+
+    // — Filtros —
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const cat = this.dataset.cat;
+        document.querySelectorAll('#catalogGrid .product-card').forEach(c => {
+          const show = cat === 'all' || c.dataset.cat === cat;
+          c.style.transition = 'opacity .3s, transform .3s';
+          if (show) {
+            c.style.display = '';
+            requestAnimationFrame(() => { c.style.opacity = '1'; c.style.transform = ''; });
+          } else {
+            c.style.opacity = '0'; c.style.transform = 'scale(.95)';
+            setTimeout(() => { c.style.display = 'none'; }, 310);
+          }
+        });
+      });
+    });
+
+    // — Marquee —
+    const labels = ['Nueva Colección 2025','Envíos a Colombia','Moda Femenina','Atención WhatsApp','Calidad Premium','Tallas Especiales','Precios Increíbles','Pago Contraentrega'];
+    const html = [...labels,...labels].map(t =>
+      `<span class="marquee-item"><span class="marquee-dot"></span>${t}</span>`).join('');
+    document.getElementById('marqueeTrack').innerHTML = html;
+
+    // — Header scroll —
+    window.addEventListener('scroll', () =>
+      document.getElementById('header').classList.toggle('scrolled', scrollY > 50));
+
+    // — Scroll reveal para elementos estáticos —
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // — Hamburger —
+    document.getElementById('hamburger').addEventListener('click', function () {
+      this.classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    // — Formulario → WhatsApp —
+    document.getElementById('btnEnviarWa').addEventListener('click', function (e) {
+      e.preventDefault();
+      const nombre   = document.getElementById('f-nombre').value.trim();
+      const ciudad   = document.getElementById('f-ciudad').value.trim();
+      const interes  = document.getElementById('f-interes').value;
+      const mensaje  = document.getElementById('f-mensaje').value.trim();
+
+      if (!nombre && !mensaje) {
+        alert('Por favor completa al menos tu nombre y un mensaje.');
+        return;
+      }
+
+      let txt = `Hola, me llegué desde su tienda web.\n`;
+      if (nombre)  txt += `\n👤 Nombre: ${nombre}`;
+      if (ciudad)  txt += `\n📍 Ciudad: ${ciudad}`;
+      if (interes) txt += `\n🛍️ Me interesa: ${interes}`;
+      if (mensaje) txt += `\n\n💬 ${mensaje}`;
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`, '_blank');
+    });
+
+  }); // fin DOMContentLoaded
+
+  function closeMobile() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+</script>
+</body>
+</html>
